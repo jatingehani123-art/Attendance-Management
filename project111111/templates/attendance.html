@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+
+<h2>Attendance Form</h2>
+
+<form action="{{ url_for('attend_bp.save_attendance') }}" method="POST">
+    <label>Date</label><br>
+    <input type="date" name="date" required><br><br>
+
+    <table border="1">
+        <tr>
+            <th>Student</th>
+            <th>Status</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.first_name }} {{ s.last_name }}</td>
+            <td>
+                <input type="radio" name="student_{{ s.id }}" value="Present"> Present
+                <input type="radio" name="student_{{ s.id }}" value="Absent"> Absent
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <button type="submit">Submit</button>
+</form>
+
+<a href="{{ url_for('attend_bp.attendance_list') }}">View Records</a>
+
+</body>
+</html>

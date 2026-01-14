@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Details</title>
+</head>
+<body>
+
+    <h1>Teacher Details</h1>
+
+    <a href="/teacher_details/add">Add New Teacher</a>
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for t in teachers %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.email }}</td>
+            <td>{{ t.subject }}</td>
+            <td>
+                <a href="/teacher_details/edit/{{ t.id }}">Edit</a> |
+                <a href="/teacher_details/delete/{{ t.id }}" onclick="return confirm('Delete this teacher?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

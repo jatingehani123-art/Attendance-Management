@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Add Student</h1>
+
+<form action="{{ url_for('student.save') }}" method="POST">
+    <label>First Name:</label><br>
+    <input type="text" name="first_name" required><br><br>
+
+    <label>Last Name:</label><br>
+    <input type="text" name="last_name" required><br><br>
+
+    <label>Age:</label><br>
+    <input type="number" name="age" required><br><br>
+
+    <label>Joining Date:</label><br>
+    <input type="date" name="joining_date"><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="{{ url_for('student.index') }}">Back</a>
+
+{% endblock %}

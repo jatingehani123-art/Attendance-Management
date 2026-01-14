@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Edit Student</h1>
+
+<form method="POST">
+    <label>First Name:</label><br>
+    <input type="text" name="first_name" value="{{ profile.first_name }}" required><br><br>
+
+    <label>Last Name:</label><br>
+    <input type="text" name="last_name" value="{{ profile.last_name }}" required><br><br>
+
+    <label>Age:</label><br>
+    <input type="number" name="age" value="{{ profile.age }}" required><br><br>
+
+    <label>Joining Date:</label><br>
+    <input type="date" name="joining_date" value="{{ profile.joining_date }}"><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<hr>
+
+<h3>Enroll in Course</h3>
+{% if available_courses %}
+<form method="POST" action="{{ url_for('student.enroll_student', student_id=profile.id) }}">
+    <select name="course_id" required>
+        {% for course in available_courses %}
+        <option value="{{ course.id }}">{{ course.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Enroll</button>
+</form>
+{% else %}
+<p>No available courses to enroll.</p>
+{% endif %}
+
+<hr>
+
+<h3>Enrolled Courses</h3>
+{% if enrolled_courses %}
+<ul>
+    {% for course in enrolled_courses %}
+    <li>
+        {{ course.name }}
+        <form method="POST"
+              action="{{ url_for('student.unenroll_student', student_id=profile.id, course_id=course.id) }}"
+              style="display:inline">
+            <button type="submit">Unenroll</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No courses enrolled yet.</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('student.index') }}">Back</a>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+</head>
+<body>
+
+<h2>Attendance Records</h2>
+
+<table border="1">
+<tr>
+    <th>Date</th>
+    <th>Student</th>
+    <th>Status</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r.date }}</td>
+    <td>{{ r.student.first_name }} {{ r.student.last_name }}</td>
+    <td>{{ r.status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="{{ url_for('attend_bp.attendance_form') }}">Back</a>
+
+</body>
+</html>

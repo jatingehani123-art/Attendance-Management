@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ student.first_name }} {{ student.last_name }}</h1>
+<p>Age: {{ student.age }}</p>
+<p>Joining Date: {{ student.joining_date }}</p>
+
+<hr>
+
+<h3>Enroll in Course</h3>
+{% if available_courses %}
+<form method="POST" action="{{ url_for('student.enroll_student', student_id=student.id) }}">
+    <select name="course_id" required>
+        {% for course in available_courses %}
+        <option value="{{ course.id }}">{{ course.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Enroll</button>
+</form>
+{% else %}
+<p>No available courses to enroll.</p>
+{% endif %}
+
+<hr>
+
+<h3>Enrolled Courses</h3>
+{% if enrolled_courses %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Course Name</th>
+        <th>Action</th>
+    </tr>
+    {% for course in enrolled_courses %}
+    <tr>
+        <td>{{ course.name }}</td>
+        <td>
+            <form method="POST"
+                  action="{{ url_for('student.unenroll_student', student_id=student.id, course_id=course.id) }}">
+                <button type="submit">Unenroll</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No courses enrolled yet.</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('student.index') }}">Back to Students</a>
+
+{% endblock %}
